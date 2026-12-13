@@ -171,11 +171,15 @@ const fS=q=>(lvH(q.id)||`<p>${esc(lvT(q.id))}</p>`),fI=q=>(lvH(q.id)||`<p class=
 const fA=(q,k)=>q.k<0?'':[q.d.p[q.k],...(q.d.p[q.k][7]||[]).map(([x,y,u,v])=>[x,y,0,u,v,q.d.p[q.k][5]])].map(a=>`<g transform="translate(${a[0]} ${a[1]}) scale(${k}) translate(${-a[0]} ${-a[1]})">${arrow(a.slice(0,6),0)}</g>`).join('');
 function fstar(id){F=rd(KF,F);F[id]?delete F[id]:F[id]=Date.now();if(!wt(KF,F))alert('이 브라우저에서는 별표를 저장할 수 없어요. 시크릿 모드인지 확인해 주세요.');drawF();if($('fd').open)fshow()}
 const fname=q=>{if(!fhid||fsee.has(q.id)){const b=document.createElement('b');b.textContent=fN(q);return b}const b=btn('눌러서 확인','fh',()=>{fsee.add(q.id);drawF();if($('fd').open)fshow()});return b};
-// 공유: 링크의 # 뒤에 문제 id만 담는다. 받은 목록은 직접 추가하기 전에는 내 별표와 섞지 않는다
-function fsin(){const m=/&s=([\w-]+)/.exec(location.hash);if(!m)return;fsh=new Set(m[1].split('_'));mode='f';if(parts().includes(ALL))src=ALL}
+// 공유: 링크의 # 뒤에 문제 번호만 압축해서 담는다. 받은 목록은 직접 추가하기 전에는 내 별표와 섞지 않는다
+// FT는 링크용 고정 번호표. 순서를 바꾸거나 지우면 이미 보낸 링크가 어긋나므로 새 문제는 맨 뒤에만 붙인다(없는 문제는 &s=에 id로 담긴다)
+const FT='1-0 2-0 3-0 4-0 5-0 6-0 7-0 8-0 9-0 10-0 11-0 12-0 13-0 14-0 15-0 16-0 17-0 18-0 19-0 20-0 21-0 22-0 23-0 24-0 25-0 26-0 27-0 28-0 29-0 30-0 31-0 32-0 35-0 36-0 37-0 38-0 39-0 40-0 41-0 42-0 43-0 44-0 45-0 46-0 C-0 C-1 C-2 C-3 C-4 E-0 E-1 47-0 48-0 49-0 50-0 51-0 52-0 53-0 54-0 55-0 56-0 57-0 58-0 59-0 60-0 61-0 62-0 63-0 64-0 64-1 65-0 66-0 67-0 68-0 69-0 70-0 71-0 73-0 74-0 75-0 76-0 77-0 78-0 79-0 80-0 81-0 82-0 83-0 84-0 85-0 86-0 87-0 88-0 89-0 90-0 92-0 93-0 94-0 95-0 96-0 97-0 100-0 101-0 102-0 103-0 104-0 105-0 106-0 107-0 108-0 109-0 110-0 111-0 112-0 113-0 114-0 115-0 116-0 117-0 118-0 119-0 120-0 121-0 122-0 123-0 124-0 125-0 126-0 127-0 128-0 129-0 130-0 131-0 132-0 133-0 134-0 135-0 137-0 138-0 139-0 140-0 141-0 142-0 143-0 A-0 A-1 A-2 A-3 A-4 A-5 A-6 A-7 145-0 146-0 147-0 148-0 149-0 150-0 151-0 152-0 153-0 154-0 156-0 157-0 158-0 159-0 160-0 161-0 B-0 B-1 B-2 B-3 B-4 B-5 B-6 B-7 B-8 B-9 B-10 B-11 B-12 B-13 B-14 B-15 B-16 B-17 162-0 165-0 166-0 167-0 168-0 169-0 170-0 171-0 173-0 176-0 177-0 178-0 179-0 180-0 181-0 182-0 183-0 184-0 185-0 186-0 187-0 188-0 191-0 O-0'.split(' '),B6='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function fenc(ids){const n=ids.map(i=>FT.indexOf(i)).filter(i=>i>=0).sort((a,b)=>a-b),x=ids.filter(i=>!FT.includes(i)),a=[];n.forEach(i=>{const k=i/6|0;while(a.length<=k)a.push(0);a[k]|=1<<i%6});const b=a.map(v=>B6[v]).join(''),c=n.map(i=>B6[i>>6]+B6[i&63]).join('');return(n.length?c.length<b.length?'&p='+c:'&b='+b:'')+(x.length?'&s='+x.join('_'):'')}
+function fdec(h){const g=k=>(new RegExp('&'+k+'=([\\w-]+)').exec(h)||[])[1]||'',r=g('s')?g('s').split('_'):[],c=g('p');[...g('b')].forEach((v,k)=>{for(let j=0;j<6;j++)if(B6.indexOf(v)>>j&1)r.push(FT[k*6+j])});for(let i=0;i+1<c.length;i+=2)r.push(FT[B6.indexOf(c[i])*64+B6.indexOf(c[i+1])]);return r.filter(Boolean)}
+function fsin(){const r=fdec(location.hash);if(!r.length)return;fsh=new Set(r);mode='f';if(parts().includes(ALL))src=ALL}
 function fsout(){if(!fsh)return;fsh=null;fcur=null;history.replaceState(null,'',location.pathname+location.hash.split('&')[0])}
 async function fshare(){const l=list.filter(q=>F[q.id]),say=x=>$('fm').textContent=x;if(!l.length)return say('공유할 별표가 없어요.');
- const u=(location.protocol=='file:'?'https://vyrudals0719.github.io/haebu/':location.origin+location.pathname)+'#'+(typeof KC=='string'?rd(KC,''):'')+'&s='+l.map(q=>q.id).join('_');
+ const u=(location.protocol=='file:'?'https://vyrudals0719.github.io/haebu/':location.origin+location.pathname)+'#'+(typeof KC=='string'?rd(KC,''):'')+fenc(l.map(q=>q.id));
  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:document.title,text:`별표 친 구조물 ${l.length}개`,url:u});return}catch(e){if(e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(u);say(`별표 ${l.length}개가 담긴 링크를 복사했어요. 친구에게 붙여넣어 보내세요.`)}catch(e){prompt('이 링크를 복사해서 보내세요.',u)}}
 function fadd(){F=rd(KF,F);const l=list.filter(q=>!F[q.id]);l.forEach(q=>F[q.id]=Date.now());if(!wt(KF,F))return alert('이 브라우저에서는 별표를 저장할 수 없어요. 시크릿 모드인지 확인해 주세요.');drawF();$('fm').textContent=l.length?`${l.length}개를 내 별표에 추가했어요.`:'이미 모두 내 별표에 있어요.'}
@@ -208,6 +212,6 @@ async function open1(codes){for(const c of codes)if(c)try{const S=await unlock(c
  $('fh').textContent='공유 코드를 입력해 주세요';$('ft').textContent='받은 링크를 그대로 누르면 코드 없이 바로 열립니다. 한 번 열면 이 브라우저가 기억해요.';$('cf').hidden=false;return false}
 $('cf').onsubmit=async e=>{e.preventDefault();$('msg').textContent='여는 중...';if(!await open1([clean($('ci').value)]))$('msg').textContent='코드가 맞지 않아요. 링크를 다시 확인해 주세요.'};
 setTimeout(()=>open1([clean(location.hash),rd(KC,'')]),30);
-addEventListener('hashchange',()=>{if(!D.length||/&s=/.test(location.hash))location.reload()});
+addEventListener('hashchange',()=>{if(!D.length||/&[sbp]=/.test(location.hash))location.reload()});
 
 </script></body></html>
